@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Pocket Engineer Analytics: connected</title>
+<style>body{font-family:system-ui,sans-serif;background:#101827;color:#fff;max-width:640px;margin:10vh auto;padding:0 20px}
+code{display:block;background:#1b2740;padding:14px;border-radius:8px;word-break:break-all;color:#FF5A1F;margin:12px 0}
+button{background:#FF5A1F;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;cursor:pointer}</style></head>
+<body><h2>Pocket Engineer Analytics</h2>
+<p id="msg">Waiting for TikTok...</p><code id="code" hidden></code><button id="copy" hidden>Copy</button>
+<p>This page runs only in your browser. The code is not sent anywhere; paste it into the setup script on your own computer.</p>
+<script>
+var q=new URLSearchParams(location.search),c=q.get("code"),e=q.get("error"),m=document.getElementById("msg"),b=document.getElementById("code"),k=document.getElementById("copy");
+if(c){m.textContent="Connected. Copy this code and paste it into the setup script:";b.textContent=c;b.hidden=false;k.hidden=false;
+k.onclick=function(){navigator.clipboard.writeText(c);k.textContent="Copied"};history.replaceState(null,"",location.pathname)}
+else if(e){m.textContent="TikTok refused: "+e+" "+(q.get("error_description")||"")}
+else{m.textContent="Nothing to show yet. This page is the TikTok sign-in return address for Pocket Engineer Analytics."}
+</script></body></html>
